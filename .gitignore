@@ -1,0 +1,15 @@
+# Sistem faylları
+.DS_Store
+Thumbs.db
+
+# IDE / editor faylları
+.vscode/
+.idea/
+
+# Log faylları
+*.log
+
+# Əgər node.js istifadə etsən (npm, parcel, webpack və s.)
+node_modules/
+dist/
+build/

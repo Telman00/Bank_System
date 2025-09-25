@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bank - Mikroservis Arxitekturası</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/10.6.1/mermaid.min.js"></script>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .header {
+            text-align: center;
+            padding: 40px 0;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            margin-bottom: 30px;
+            backdrop-filter: blur(10px);
+        }
+        .diagram-section {
+            background: rgba(255, 255, 255, 0.95);
+            color: #333;
+            margin: 30px 0;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        .diagram-title {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: #1e3c72;
+            border-left: 4px solid #2a5298;
+            padding-left: 15px;
+        }
+        .mermaid {
+            display: flex;
+            justify-content: center;
+            margin: 20px 0;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            color: white;
+        }
+        .stat-number {
+            font-size: 2em;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+            margin: 20px 0;
+        }
+        .tech-item {
+            background: #2a5298;
+            padding: 10px 20px;
+            border-radius: 25px;
+            color: white;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏦 XalqBank Mikroservis Arxitekturası</h1>
+            <p>Enterprise Banking System - Scalable, Fault-tolerant, High Performance</p>
+            <div class="tech-stack">
+                <div class="tech-item">.NET Core</div>
+                <div class="tech-item">Ocelot Gateway</div>
+                <div class="tech-item">Oracle Database</div>
+                <div class="tech-item">RabbitMQ</div>
+                <div class="tech-item">Redis Cache</div>
+            </div>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number">5</div>
+                <div>Mikroservislər</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">99.9%</div>
+                <div>Uptime SLA</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">10K</div>
+                <div>TPS Capacity</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">1M+</div>
+                <div>User Support</div>
+            </div>
+        </div>
+
+        <div class="diagram-section">
+            <div class="diagram-title">🏗️ System Architecture Overview</div>
+            <div class="mermaid">
+graph TB
+    subgraph "Client Layer"
+        A[Angular Frontend]
+        B[Mobile App]
+        C[ATM Systems]
+    end
+    
+    subgraph "API Gateway Layer"
+        D[Ocelot API Gateway]
+    end
+    
+    subgraph "Mikroservislər"
+        E[Customer Profile Service<br/>:5001]
+        F[Transaction Event Service<br/>:5002]
+        G[Loan Document Service<br/>:5003]
+        H[Notification Service<br/>:5004]
+        I[Audit Service<br/>:5005]
+    end
+    
+    subgraph "Message Queue"
+        J[RabbitMQ Cluster]
+    end
+    
+    subgraph "Cache Layer"
+        K[Redis Cluster]
+    end
+    
+    subgraph "Data Layer"
+        L[Oracle - Customers]
+        M[Oracle - Transactions]
+        N[Oracle - Documents]
+        O[File Storage]
+    end
+    
+    A --> D
+    B --> D
+    C --> D
+    
+    D --> E
+    D --> F
+    D --> G
+    D --> H
+    D --> I
+    
+    E --> L
+    F --> M
+    G --> N
+    E --> O
+    G --> O
+    
+    E --> K
+    F --> K
+    G --> K
+    
+    F --> J
+    H --> J
+    I --> J
+    
+    style A fill:#e1f5fe
+    style B fill:#e1f5fe
+    style C fill:#e1f5fe
+    style D fill:#fff3e0
+    style E fill:#f3e5f5
+    style F fill:#f3e5f5
+    style G fill:#f3e5f5
+    style H fill:#f3e5f5
+    style I fill:#f3e5f5
+    style J fill:#e8f5e8
+    style K fill:#fff8e1
+    style L fill:#e3f2fd
+    style M fill:#e3f2fd
+    style N fill:#e3f2fd
+    style O fill:#fce4ec
+            </div>
+        </div>
+
+        <div class="diagram-section">
+            <div class="diagram-title">📤 Customer Profile Upload Sequence</div>
+            <div class="mermaid">
+sequenceDiagram
+    participant A as Angular Frontend
+    participant G as Ocelot Gateway
+    participant C as Customer Service
+    participant R as RabbitMQ
+    participant Redis as Redis Cache
+    participant O as Oracle DB
+    participant F as File Storage
+
+    A->>+G: POST /api/customers/profile<br/>(photo + metadata)
+    G->>+C: Forward request + JWT validation
+    C->>+F: Store profile photo
+    F-->>-C: File URL returned
+    C->>+O: Save customer metadata
+    O-->>-C: Customer ID returned
+    C->>R: Publish ProfileCreated event
+    C->>Redis: Cache customer data
+    C-->>-G: Return profile + photo URL
+    G-->>-A: HTTP 201 Created
+
+    R->>Notification: ProfileCreated event
+    Notification->>A: Welcome email sent
+            </div>
+        </div>
+
+        <div class="diagram-section">
+            <div class="diagram-title">💳 Transaction Event Processing</div>
+            <div class="mermaid">
+sequenceDiagram
+    participant ATM as ATM/Mobile App
+    participant G as API Gateway
+    participant T as Transaction Service
+    participant R as RabbitMQ
+    participant O as Oracle DB
+    participant Redis as Redis Cache
+    participant A as Audit Service
+    participant N as Notification Service
+
+    ATM->>+G: POST /api/transactions
+    G->>+T: Process transaction
+    T->>+O: Store transaction event
+    O-->>-T: Transaction ID
+    T->>R: Publish TransactionCreated
+    T->>Redis: Update balance cache
+    T-->>-G: Return transaction details
+    G-->>-ATM: HTTP 201 + Transaction ID
+
+    R->>A: TransactionCreated event
+    R->>N: TransactionCreated event
+    A->>O: Log audit entry  
+    N->>ATM: Send SMS notification
+            </div>
+        </div>
+
+        <div class="diagram-section">
+            <div class="diagram-title">📋 Document Upload & Validation</div>
+            <div class="mermaid">
+sequenceDiagram
+    participant A as Angular Frontend
+    participant G as API Gateway
+    participant D as Document Service
+    participant R as RabbitMQ
+    participant O as Oracle DB
+    participant F as File Storage
+    participant V as Validation Engine
+
+    A->>+G: POST /api/loans/documents
+    G->>+D: Upload document
+    D->>+F: Store document binary
+    F-->>-D: File path returned
+    D->>+V: Validate document
+    V-->>-D: Validation results
+    D->>+O: Save document metadata
+    O-->>-D: Document ID
+    D->>R: Publish DocumentUploaded
+    D-->>-G: Return document URL
+    G-->>-A: HTTP 201 Created
+
+    R->>Audit: DocumentUploaded event
+    R->>Notification: Notify loan officer
+            </div>
+        </div>
+
+        <div class="diagram-section">
+            <div class="diagram-title">🛡️ Fault Tolerance & Scalability Strategy</div>
+            <div class="mermaid">
+graph TD
+    subgraph "Load Balancing"
+        LB[Load Balancer]
+        LB --> GW1[Gateway Instance 1]
+        LB --> GW2[Gateway Instance 2]
+    end
+    
+    subgraph "Circuit Breaker Pattern"
+        CB[Circuit Breaker]
+        CB -->|Healthy| MS[Microservice]
+        CB -->|Failed| FB[Fallback Response]
+    end
+    
+    subgraph "Database Resilience"
+        Master[Oracle Master]
+        Master --> Slave1[Oracle Slave 1]
+        Master --> Slave2[Oracle Slave 2]
+    end
+    
+    subgraph "Cache Clustering"
+        RC1[Redis Node 1]
+        RC2[Redis Node 2] 
+        RC3[Redis Node 3]
+        RC1 -.->|Replication| RC2
+        RC2 -.->|Replication| RC3
+    end
+    
+    subgraph "Message Queue HA"
+        RMQ1[RabbitMQ Node 1]
+        RMQ2[RabbitMQ Node 2]
+        RMQ3[RabbitMQ Node 3]
+        RMQ1 -.->|Clustering| RMQ2
+        RMQ2 -.->|Clustering| RMQ3
+    end
+
+    style LB fill:#ff9800
+    style CB fill:#f44336  
+    style Master fill:#4caf50
+    style RC1 fill:#2196f3
+    style RMQ1 fill:#9c27b0
+            </div>
+        </div>
+
+        <div class="diagram-section">
+            <div class="diagram-title">📊 Performance & Monitoring Dashboard</div>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px;">
+                <div style="background: #f5f5f5; padding: 20px; border-radius: 10px;">
+                    <h4>🎯 Performance Metrics</h4>
+                    <ul>
+                        <li><strong>API Response Time:</strong> &lt; 200ms (P95)</li>
+                        <li><strong>Throughput:</strong> 10,000 TPS</li>
+                        <li><strong>Error Rate:</strong> &lt; 0.1%</li>
+                        <li><strong>Cache Hit Ratio:</strong> &gt; 95%</li>
+                    </ul>
+                </div>
+                <div style="background: #f5f5f5; padding: 20px; border-radius: 10px;">
